@@ -26,7 +26,7 @@ export default function LayerInspectionModal({ isOpen, onClose }) {
             </div>
             <div>
               <h3 className="font-mono text-sm text-primary font-bold tracking-wider">
-                LAYER PASS TELEMETRY // NEO_METROPOLIS_FINAL.PSD
+                LAYER PASS TELEMETRY // ABC
               </h3>
               <p className="font-mono text-[10px] text-on-surface-variant">
                 142 ACTIVE RENDER PASSES • 16-BIT LINEAR COLOR PROFILE

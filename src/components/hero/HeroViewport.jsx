@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Camera, Layers, Palette, Eye } from 'lucide-react';
 import LayerInspectionModal from './LayerInspectionModal';
+import heroRobotImg from '../../../references/Quori_socially_interactive_robot_platform_IMG_20200219_165323219_02.jpg';
 
 export default function HeroViewport() {
   const [inspectModalOpen, setInspectModalOpen] = useState(false);
@@ -28,9 +29,9 @@ export default function HeroViewport() {
           <div className="relative w-full aspect-[4/5] sm:aspect-[3/4] lg:aspect-[4/5] rounded-lg overflow-hidden bg-surface-container-lowest">
             {/* Hero Art Image */}
             <img
-              alt="Cyberpunk Metropolis Neo-Tokyo Sprawl"
+              alt="ABC - Quori socially interactive robot platform"
               className="w-full h-full object-cover transition-transform duration-700 ease-out group-hover:scale-105"
-              src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxI7J3ji9VyiEXBSLKMQkOw4lpdVulApxDYsJhzRLOLvqkVbWisw1fUVtOkogVrWhH0YciTNf2MSchwf0ayuKgVEJEmAWWlGelB7rMeefmGOfrJd4z-2A9k2nO7PvAY37fmbNmNaDBLAVOHasGrxhHboWTZ2amUFBf7QMJQLVEzvo12CXGDaUp9OJE-sup64f-FKVxxzGnPwPn39tboc5BWHjU6XpG7uJ2cDX0h5rK"
+              src={heroRobotImg}
             />
 
             {/* Tactical Corner Bracket Markers */}
@@ -53,7 +54,7 @@ export default function HeroViewport() {
             {/* Interactive Layer Inspection / Metadata Pill (Bottom Over Art) */}
             <div className="absolute bottom-4 left-4 right-4 flex items-center justify-between gap-2 p-3 bg-surface-container-lowest/90 backdrop-blur-lg rounded-lg shadow-xl border border-primary-container/20">
               <div className="flex flex-col min-w-0 font-mono">
-                <span className="text-xs text-primary font-bold truncate">NEO_METROPOLIS_FINAL.PSD</span>
+                <span className="text-xs text-primary font-bold truncate">ABC</span>
                 <span className="text-[10px] text-outline truncate">LAYER DEPTH: 142 PASSES • OCCLUSION MAP</span>
               </div>
               <button
