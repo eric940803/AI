@@ -10,28 +10,28 @@ export default function CommissionBeacon() {
             <span className="relative inline-flex rounded-full h-3 w-3 bg-primary-container" />
           </span>
           <span className="text-xs text-primary tracking-wider font-bold">
-            COMMISSION STATUS
+            目前接案狀態
           </span>
         </div>
         <span className="text-[10px] bg-surface-container-high px-2 py-0.5 text-secondary rounded border border-secondary/30">
-          Q3 / Q4 2024 ACTIVE
+          開放洽詢中
         </span>
       </div>
 
       <div className="flex flex-col gap-1">
         <div className="font-headline text-base sm:text-lg text-on-surface font-semibold">
-          OPEN FOR CONCEPT ART & KEYFRAMES
+          歡迎洽詢插畫、海報與平面設計
         </div>
         <p className="font-body text-xs sm:text-sm text-on-surface-variant leading-relaxed">
-          接案狀態開啟中：承接遊戲角色原畫、賽博龐克場景概念美術、影視分鏡與專輯視覺包裝。
+          承接向量插畫繪製、活動海報編排、品牌識別標誌設計與各類跨媒材視覺合作專案。
         </p>
       </div>
 
       {/* Capacity Segmented HUD Meter */}
       <div className="mt-4 pt-3 bg-surface-container-lowest/60 p-3 rounded border border-outline-variant/20 font-mono">
         <div className="flex justify-between items-center text-xs mb-2">
-          <span className="text-outline text-[11px]">NEURAL BANDWIDTH // 接案載荷</span>
-          <span className="text-primary font-bold">4 / 6 SLOTS RESERVED</span>
+          <span className="text-outline text-[11px]">目前排程名額</span>
+          <span className="text-primary font-bold">剩餘 2 / 6 個檔期</span>
         </div>
         <div className="grid grid-cols-6 gap-1.5 h-2">
           <div className="bg-primary-container rounded-xs shadow-[0_0_8px_rgba(0,245,255,0.6)]" />

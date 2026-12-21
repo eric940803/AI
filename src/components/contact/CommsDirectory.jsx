@@ -20,19 +20,19 @@ export default function CommsDirectory() {
       <div className="flex items-center justify-between pb-1 border-b border-surface-container-high">
         <span className="text-xs text-on-surface tracking-wider font-bold flex items-center gap-2">
           <Mail className="w-4 h-4 text-primary-container" />
-          <span>DIRECT COMMS CHANNELS</span>
+          <span>直接聯絡管道</span>
         </span>
-        <span className="text-[10px] text-outline">ENC_KEY: AES-256</span>
+        <span className="text-[10px] text-outline">加密通訊</span>
       </div>
 
       {/* Email Direct Copy Entry */}
-      <div className="bg-surface-container p-3 rounded flex items-center justify-between hover:bg-surface-container-high transition-all border border-outline-variant/20">
+      <div className="bg-surface-container p-3 rounded flex items-center justify-between hover:bg-surface-container-high transition-all border border-outline-variant/20 gap-2">
         <div className="flex items-center gap-3 min-w-0">
           <div className="p-2 rounded bg-surface-container-highest text-primary-container flex items-center justify-center shrink-0">
             <Mail className="w-4 h-4" />
           </div>
           <div className="flex flex-col min-w-0">
-            <span className="text-[10px] text-outline">PRIMARY TRANSMISSION</span>
+            <span className="text-[10px] text-outline">電子郵件</span>
             <span className="text-xs sm:text-sm text-on-surface font-bold truncate">
               {PROFILE.email}
             </span>
@@ -46,16 +46,15 @@ export default function CommsDirectory() {
               ? 'bg-primary-container text-on-primary shadow-[0_0_12px_rgba(0,245,255,0.6)]'
               : 'bg-surface-container-high hover:bg-primary-container hover:text-on-primary text-primary border border-primary-container/30'
           }`}
-          title="Copy email to clipboard"
+          title="複製電子郵件"
         >
           {copied ? <Check className="w-3.5 h-3.5" /> : <Copy className="w-3.5 h-3.5" />}
-          <span>{copied ? 'COPIED!' : 'COPY'}</span>
+          <span>{copied ? '已複製' : '複製'}</span>
         </button>
       </div>
 
       {/* Social Matrix Grid */}
       <div className="grid grid-cols-2 gap-2 pt-1">
-        {/* Artstation */}
         <a
           className="bg-surface-container p-3 rounded flex items-center gap-2.5 hover:bg-surface-container-high transition-all group border border-outline-variant/20"
           href={PROFILE.artstation}
@@ -69,7 +68,6 @@ export default function CommsDirectory() {
           </div>
         </a>
 
-        {/* Behance */}
         <a
           className="bg-surface-container p-3 rounded flex items-center gap-2.5 hover:bg-surface-container-high transition-all group border border-outline-variant/20"
           href={PROFILE.behance}
@@ -83,7 +81,6 @@ export default function CommsDirectory() {
           </div>
         </a>
 
-        {/* Instagram */}
         <a
           className="bg-surface-container p-3 rounded flex items-center gap-2.5 hover:bg-surface-container-high transition-all group border border-outline-variant/20"
           href={PROFILE.instagram}
@@ -97,11 +94,10 @@ export default function CommsDirectory() {
           </div>
         </a>
 
-        {/* Discord */}
         <div className="bg-surface-container p-3 rounded flex items-center gap-2.5 hover:bg-surface-container-high transition-all group border border-outline-variant/20 cursor-default">
           <MessageSquare className="w-4 h-4 text-secondary group-hover:text-primary-container transition-colors shrink-0" />
           <div className="flex flex-col min-w-0">
-            <span className="text-[10px] text-outline">DISCORD NODE</span>
+            <span className="text-[10px] text-outline">DISCORD</span>
             <span className="font-body text-xs text-on-surface truncate font-semibold">{PROFILE.discord}</span>
           </div>
         </div>
@@ -111,7 +107,7 @@ export default function CommsDirectory() {
       <div className="p-3 bg-surface-container-high/60 rounded flex items-start gap-2.5 border border-outline-variant/20">
         <Lock className="w-4 h-4 text-primary-container mt-0.5 shrink-0" />
         <p className="font-body text-xs text-on-surface-variant leading-relaxed">
-          所有商業委託與合作提案將於 <span className="text-primary font-semibold">24 小時內</span> 回覆加密郵件。緊急專案請直接備註專案 DEADLINE。
+          所有合作與委託提案將於 <span className="text-primary font-semibold">24 小時內</span> 回覆。若有急件需求，請於訊息中備註預計交期。
         </p>
       </div>
     </div>

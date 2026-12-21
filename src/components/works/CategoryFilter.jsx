@@ -34,7 +34,7 @@ export default function CategoryFilter({ currentFilter, onSelectFilter }) {
 
       <div className="ml-auto hidden xl:flex items-center gap-2 text-on-surface-variant font-mono text-xs">
         <SlidersHorizontal className="w-3.5 h-3.5 text-primary-container" />
-        <span>RENDER_MATRIX: CYBER_SYNTHETIC // ACTIVE</span>
+        <span>點選分類標籤即可即時篩選作品</span>
       </div>
     </div>
   );

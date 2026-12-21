@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowUp, Terminal, Shield } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 
 export default function Footer() {
@@ -17,10 +17,10 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex flex-col text-center lg:text-left">
             <span className="font-headline text-lg sm:text-xl text-on-surface font-bold tracking-tight">
-              CYBERCORE SYSTEMS // RUNTIME 4.8.1
+              創意視覺作品集 // 跨媒材藝術典藏
             </span>
             <span className="font-mono text-xs text-on-surface-variant mt-1 tracking-wider">
-              TACTICAL VISUAL DEV • KEYFRAME ILLUSTRATION • ENVIRONMENT DESIGN
+              手繪彩繪 • 鉛筆素描 • 向量數位插畫 • 平面與海報設計
             </span>
           </div>
 
@@ -63,24 +63,22 @@ export default function Footer() {
           {/* Top Return Button */}
           <button
             onClick={scrollToTop}
-            className="px-4 py-2 bg-surface-container-high hover:bg-primary-container hover:text-on-primary text-primary font-mono text-xs rounded transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow-[0_0_15px_rgba(0,245,255,0.4)]"
+            className="px-4 py-2 bg-surface-container-high hover:bg-primary-container hover:text-on-primary text-primary font-mono text-xs rounded transition-all duration-300 flex items-center gap-2 shadow-sm hover:shadow-[0_0_15px_rgba(0,245,255,0.4)] cursor-pointer"
           >
             <ArrowUp className="w-4 h-4" />
-            <span>TOP // RETURN</span>
+            <span>返回頂部</span>
           </button>
         </div>
 
         {/* Bottom Tier Technical Coordinates */}
         <div className="pt-4 border-t border-surface-container-high flex flex-col md:flex-row items-center justify-between font-mono text-xs text-outline gap-3 text-center md:text-left">
           <div className="flex flex-wrap items-center justify-center gap-4">
-            <span>LAT: 37.5665° N</span>
+            <span>{PROFILE.geo}</span>
             <span className="hidden sm:inline">|</span>
-            <span>LON: 126.9780° E</span>
-            <span className="hidden sm:inline">|</span>
-            <span className="text-primary-fixed-dim">MEM: 128TB OPTICAL</span>
+            <span className="text-primary-fixed-dim">收錄作品：09 件 / 4 大分類</span>
           </div>
           <div>
-            <span>© 2088 CYBERPUNK CREATIVE PORTFOLIO. ALL NEURAL RIGHTS RESERVED.</span>
+            <span>© 2026 創意視覺作品集．版權所有。</span>
           </div>
         </div>
       </div>

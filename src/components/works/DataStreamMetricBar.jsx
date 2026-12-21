@@ -1,5 +1,5 @@
 import React from 'react';
-import { Terminal, DownloadCloud } from 'lucide-react';
+import { Terminal } from 'lucide-react';
 
 export default function DataStreamMetricBar() {
   const scrollToContact = (e) => {
@@ -19,10 +19,10 @@ export default function DataStreamMetricBar() {
         </div>
         <div className="flex flex-col">
           <span className="text-xs sm:text-sm text-primary font-bold">
-            TERMINAL FEED: TRANSMISSION READY
+            需要原始高解析圖檔或合作提案嗎？
           </span>
           <span className="text-[11px] text-on-surface-variant">
-            FULL 4K SOURCE TIFFS & LAYERED PSDs AVAILABLE FOR INDUSTRY CLIENTS
+            支援提供高解析 AI 向量原檔、PSD 分層檔與手繪掃描印刷檔
           </span>
         </div>
       </div>
@@ -32,7 +32,7 @@ export default function DataStreamMetricBar() {
           onClick={scrollToContact}
           className="hud-bracket w-full md:w-auto px-6 py-2.5 bg-surface-container-high hover:bg-primary-container hover:text-on-primary text-primary text-xs rounded text-center transition-all border border-primary-container/30 cursor-pointer shadow-sm hover:shadow-[0_0_15px_rgba(0,245,255,0.4)]"
         >
-          REQUEST CLIENT ARCHIVE ACCESS
+          聯絡索取作品資料
         </button>
       </div>
     </div>

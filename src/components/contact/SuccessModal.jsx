@@ -1,5 +1,5 @@
 import React from 'react';
-import { CheckCircle2, ShieldCheck } from 'lucide-react';
+import { CheckCircle2 } from 'lucide-react';
 
 export default function SuccessModal({ isOpen, packetHash, onReset }) {
   if (!isOpen) return null;
@@ -10,27 +10,27 @@ export default function SuccessModal({ isOpen, packetHash, onReset }) {
         <CheckCircle2 className="w-8 h-8" />
       </div>
 
-      <span className="text-xs text-secondary font-bold tracking-widest uppercase">
-        [SIGNAL ENCRYPTED & DELIVERED]
+      <span className="text-xs text-secondary font-bold tracking-widest">
+        [訊息已成功送出]
       </span>
 
-      <h2 className="font-headline text-2xl text-primary font-bold mt-1 mb-2">
-        訊號已成功傳輸
-      </h2>
+      <h3 className="font-headline text-2xl text-primary font-bold mt-1 mb-2">
+        感謝您的來信！
+      </h3>
 
       <p className="font-body text-sm text-on-surface-variant max-w-md mb-6 leading-relaxed">
-        感謝您的聯絡！您的提案數據包已安全投遞至藝術家控制台，我們將在 24 小時內回覆至您的中繼信箱。
+        我們已收到您的聯絡訊息，將於 24 小時內透過您填寫的電子郵件回覆。
       </p>
 
       <div className="bg-surface-container-high/80 px-4 py-2 rounded text-xs text-primary mb-6 border border-primary-container/20">
-        PACKET_HASH: <span className="font-bold text-primary-container">{packetHash}</span>
+        案件編號：<span className="font-bold text-primary-container">{packetHash}</span>
       </div>
 
       <button
         onClick={onReset}
         className="hud-bracket px-6 py-2.5 bg-surface-container-highest hover:bg-primary-container hover:text-on-primary text-on-surface text-xs rounded transition-all cursor-pointer font-bold border border-primary-container/30"
       >
-        &lt; 建立新傳輸連線 / RESET &gt;
+        返回填寫新訊息
       </button>
     </div>
   );

@@ -1,7 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { 
-  ArrowLeft, ArrowRight, X, ZoomIn, ZoomOut, BrainCircuit, 
-  Wrench, CheckCircle2, Send, Cpu 
+import {
+  ArrowLeft, ArrowRight, X, ZoomIn, ZoomOut, BrainCircuit
 } from 'lucide-react';
 import { ARTWORKS } from '../../data/artworks';
 
@@ -12,7 +11,7 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
   const artwork = artworkIndex !== -1 ? ARTWORKS[artworkIndex] : null;
 
   useEffect(() => {
-    setIsZoomed(false); // Reset zoom on artwork change
+    setIsZoomed(false);
   }, [artworkId]);
 
   useEffect(() => {
@@ -48,7 +47,7 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
   };
 
   return (
-    <div 
+    <div
       className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-6 bg-surface-container-lowest/90 backdrop-blur-2xl"
       onClick={(e) => {
         if (e.target === e.currentTarget) onClose();
@@ -66,7 +65,7 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
             </div>
             <span className="text-outline-variant text-xs hidden sm:inline">|</span>
             <span className="text-xs text-on-surface-variant hidden sm:inline">
-              CLASSIFICATION: ARCHIVAL_TIER_A
+              分類：{artwork.categoryLabel}（{artwork.subBadge}）
             </span>
           </div>
 
@@ -75,7 +74,7 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
             <button
               onClick={handlePrev}
               className="p-1.5 bg-surface-container hover:bg-primary-container hover:text-on-primary text-primary rounded transition-all cursor-pointer"
-              title="Previous Artwork (Left Arrow)"
+              title="上一件作品 (左方向鍵)"
             >
               <ArrowLeft className="w-4 h-4" />
             </button>
@@ -85,14 +84,14 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
             <button
               onClick={handleNext}
               className="p-1.5 bg-surface-container hover:bg-primary-container hover:text-on-primary text-primary rounded transition-all cursor-pointer"
-              title="Next Artwork (Right Arrow)"
+              title="下一件作品 (右方向鍵)"
             >
               <ArrowRight className="w-4 h-4" />
             </button>
             <button
               onClick={onClose}
               className="p-1.5 ml-2 bg-surface-container hover:bg-error hover:text-on-error text-primary rounded transition-all cursor-pointer"
-              title="Close Preview (ESC)"
+              title="關閉預覽 (ESC)"
             >
               <X className="w-4 h-4" />
             </button>
@@ -103,7 +102,7 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
         <div className="flex-1 overflow-y-auto grid grid-cols-1 lg:grid-cols-12 gap-0">
           {/* Left: High-Res Canvas Viewport */}
           <div className="lg:col-span-7 bg-surface-container-lowest flex flex-col justify-center items-center p-4 sm:p-6 relative min-h-[360px] lg:min-h-[540px] border-b lg:border-b-0 lg:border-r border-surface-container-high">
-            <div className="relative w-full h-full flex items-center justify-center overflow-hidden">
+            <div className={`relative w-full h-full flex items-center justify-center overflow-hidden rounded-lg p-3 ${artwork.bgClass || 'bg-surface-container-lowest'}`}>
               <img
                 alt={artwork.title}
                 className={`max-h-[480px] w-auto object-contain rounded shadow-2xl transition-transform duration-300 ${
@@ -116,16 +115,16 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
               {/* Zoom Trigger Button */}
               <button
                 onClick={() => setIsZoomed(!isZoomed)}
-                className="absolute bottom-3 right-3 px-3 py-1.5 bg-surface-container-lowest/85 backdrop-blur-md hover:bg-primary-container hover:text-on-primary text-primary rounded font-mono text-xs shadow-md transition-all flex items-center gap-1.5 border border-primary-container/20 cursor-pointer"
+                className="absolute bottom-3 right-3 px-3 py-1.5 bg-surface-container-lowest/90 backdrop-blur-md hover:bg-primary-container hover:text-on-primary text-primary rounded font-mono text-xs shadow-md transition-all flex items-center gap-1.5 border border-primary-container/20 cursor-pointer"
               >
                 {isZoomed ? <ZoomOut className="w-3.5 h-3.5" /> : <ZoomIn className="w-3.5 h-3.5" />}
-                <span>{isZoomed ? 'ZOOM 100%' : 'ZOOM 150%'}</span>
+                <span>{isZoomed ? '還原 100%' : '放大 150%'}</span>
               </button>
             </div>
 
             {/* Bottom Status Bar */}
-            <div className="w-full flex items-center justify-between pt-3 font-mono text-[11px] text-outline border-t border-surface-container-high/60 mt-auto">
-              <span>ENGINE: HIGH_PASS // 16-BIT COLORSPACE</span>
+            <div className="w-full flex items-center justify-between pt-3 font-mono text-[11px] text-outline border-t border-surface-container-high/60 mt-3">
+              <span>點擊圖片或按鈕可放大檢視細節</span>
               <span className="text-primary-fixed-dim">{artwork.aspect}</span>
             </div>
           </div>
@@ -138,7 +137,7 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
                 <span className="px-2.5 py-0.5 bg-secondary-container text-on-secondary-container text-xs rounded font-bold">
                   {artwork.categoryLabel}
                 </span>
-                <span className="text-xs text-on-surface-variant">YEAR: {artwork.year}</span>
+                <span className="text-xs text-on-surface-variant">年份：{artwork.year}</span>
               </div>
               <h3 className="font-headline text-2xl text-primary font-bold tracking-tight">
                 {artwork.title}
@@ -148,11 +147,11 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
               </p>
             </div>
 
-            {/* 創作理念 (Creation Concept) */}
+            {/* 創作理念 */}
             <div className="flex flex-col gap-2 p-4 bg-surface-container rounded-lg border border-outline-variant/30 shadow-sm">
               <div className="flex items-center gap-2 text-primary font-mono text-xs font-bold">
                 <BrainCircuit className="w-4 h-4 text-primary-container" />
-                <span>創作理念 (CREATION CONCEPT)</span>
+                <span>創作理念</span>
               </div>
               <p className="font-body text-sm text-on-surface leading-relaxed">
                 {artwork.concept}
@@ -161,16 +160,16 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
 
             {/* 設計概念 & 使用工具 */}
             <div className="flex flex-col gap-3">
-              <span className="font-mono text-xs text-secondary uppercase font-bold tracking-wider">
-                設計概念 & 使用工具 (DESIGN SPEC & TOOLS)
+              <span className="font-mono text-xs text-secondary font-bold tracking-wider">
+                媒材工具與設計說明
               </span>
               <div className="grid grid-cols-2 gap-3 font-mono">
                 <div className="p-3 bg-surface-container rounded border border-outline-variant/20">
-                  <span className="text-[10px] text-on-surface-variant block">CORE PIPELINE</span>
+                  <span className="text-[10px] text-on-surface-variant block">使用媒材 / 軟體</span>
                   <span className="text-xs text-primary font-bold">{artwork.tools}</span>
                 </div>
                 <div className="p-3 bg-surface-container rounded border border-outline-variant/20">
-                  <span className="text-[10px] text-on-surface-variant block">BRUSH SYSTEM</span>
+                  <span className="text-[10px] text-on-surface-variant block">主要技法</span>
                   <span className="text-xs text-primary font-bold">{artwork.brushes}</span>
                 </div>
               </div>
@@ -179,11 +178,11 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
               </p>
             </div>
 
-            {/* 創作過程 (Workflow Stages) */}
+            {/* 創作過程 */}
             {artwork.workflow && (
               <div className="flex flex-col gap-2">
-                <span className="font-mono text-xs text-primary-fixed-dim uppercase font-bold tracking-wider">
-                  創作過程 (WORKFLOW PIPELINE)
+                <span className="font-mono text-xs text-primary-fixed-dim font-bold tracking-wider">
+                  創作流程步驟
                 </span>
                 <div className="flex flex-col gap-2 font-mono">
                   {artwork.workflow.map((item, idx) => (
@@ -207,13 +206,13 @@ export default function ArtworkModal({ artworkId, onClose, onSelectArtwork }) {
                 onClick={onClose}
                 className="flex-1 py-2.5 bg-surface-container-high hover:bg-surface-bright text-primary text-xs rounded text-center transition-all cursor-pointer"
               >
-                CLOSE ARCHIVE
+                關閉視窗
               </button>
               <button
                 onClick={handleCommissionClick}
                 className="hud-bracket flex-1 py-2.5 bg-primary-container hover:bg-primary-fixed text-on-primary text-xs rounded text-center transition-all font-bold shadow-[0_0_15px_rgba(0,245,255,0.4)] cursor-pointer"
               >
-                COMMISSION SIMILAR
+                洽詢類似風格合作
               </button>
             </div>
           </div>

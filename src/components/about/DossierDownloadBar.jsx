@@ -7,20 +7,22 @@ export default function DossierDownloadBar() {
   const handleDownload = (e) => {
     e.preventDefault();
     setDownloaded(true);
-    // Create a mock download trigger of a text spec file representing the dossier
     const blob = new Blob([
-      "LEO 'CYBERPULSE' CHEN // 2D CONCEPT ARTIST DOSSIER & CV (2088 REVISED)\n" +
-      "====================================================================\n" +
-      "Role: Senior 2D Concept Artist & Keyframe Illustrator\n" +
-      "Sector: Taipei / Neo-East // Security Clearance Level 9\n" +
-      "Software: Photoshop (95%), Illustrator (88%), Procreate (90%), Blender 3D, Clip Studio\n" +
-      "Contact: artist.cyberpulse@matrix.io\n" +
-      "Portfolio: All rights reserved © 2088 Cybercore Systems.\n"
+      "數位與手繪藝術作品集 // 個人創作簡介 (2026)\n" +
+      "================================================\n" +
+      "領域：手繪彩繪、鉛筆素描、向量數位插畫、平面與海報設計\n" +
+      "收錄作品（共 9 件 / 4 大分類）：\n" +
+      "  [平面設計] NATIONAL 實驗字體海報、球體視覺識別標誌\n" +
+      "  [數位插畫] 雙鶴律動（漸變線條）、雙枝梅花、紅蘋果\n" +
+      "  [手繪彩繪] 暗夜燭光、游魚與林（印象派）、躍貓（野獸派）\n" +
+      "  [素描]     玻璃瓶靜物（鉛筆素描）\n" +
+      "常用工具：Adobe Illustrator、Adobe Photoshop、壓克力／粉彩／素描鉛筆\n" +
+      "聯絡信箱：eric097895@gmail.com\n"
     ], { type: 'text/plain;charset=utf-8' });
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = 'CYBERPULSE_LEO_CHEN_DOSSIER_2088.txt';
+    a.download = '藝術作品集簡介_2026.txt';
     a.click();
     URL.revokeObjectURL(url);
 
@@ -45,10 +47,10 @@ export default function DossierDownloadBar() {
         </div>
         <div className="flex flex-col">
           <span className="font-headline text-base sm:text-lg text-primary font-bold">
-            DIGITAL ARTIST DOSSIER // RESUME
+            作品集文字簡介下載
           </span>
           <span className="text-[10px] sm:text-xs text-on-surface-variant">
-            PDF & TEXT SPEC (2088 REVISED EDITION) • HIGH-RES PORTFOLIO SPEC (48 MB)
+            包含四大分類清單、媒材工具與聯絡方式（2026 版）
           </span>
         </div>
       </div>
@@ -56,16 +58,16 @@ export default function DossierDownloadBar() {
       <div className="flex items-center gap-3 w-full sm:w-auto">
         <button
           onClick={handleDownload}
-          className="hud-bracket w-full sm:w-auto px-6 py-2.5 bg-primary-container hover:bg-primary-fixed text-on-primary text-xs uppercase tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,245,255,0.4)] transition-all font-bold cursor-pointer"
+          className="hud-bracket w-full sm:w-auto px-6 py-2.5 bg-primary-container hover:bg-primary-fixed text-on-primary text-xs tracking-wider flex items-center justify-center gap-2 shadow-[0_0_20px_rgba(0,245,255,0.4)] transition-all font-bold cursor-pointer"
         >
           {downloaded ? <Check className="w-4 h-4" /> : <Download className="w-4 h-4" />}
-          <span>{downloaded ? 'DOSSIER GENERATED!' : 'DOWNLOAD DOSSIER'}</span>
+          <span>{downloaded ? '已開始下載！' : '下載簡介檔案'}</span>
         </button>
 
         <button
           onClick={scrollToContact}
-          className="hud-bracket px-4 py-2.5 bg-surface-container-highest hover:bg-secondary-container text-primary hover:text-secondary-fixed text-xs uppercase flex items-center justify-center transition-all border border-outline-variant/40 cursor-pointer"
-          title="Direct Message"
+          className="hud-bracket px-4 py-2.5 bg-surface-container-highest hover:bg-secondary-container text-primary hover:text-secondary-fixed text-xs flex items-center justify-center transition-all border border-outline-variant/40 cursor-pointer"
+          title="前往聯絡表單"
         >
           <Send className="w-4 h-4" />
         </button>

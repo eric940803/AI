@@ -1,12 +1,12 @@
 import React, { useState } from 'react';
-import { Terminal, Send, Check, AlertCircle, ChevronDown, BadgeCheck } from 'lucide-react';
+import { Terminal, Send, Check, AlertCircle, ChevronDown } from 'lucide-react';
 import SuccessModal from './SuccessModal';
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    subject: 'concept_art',
+    subject: 'digital_art',
     scale: 'tier_2',
     message: '',
     nda: true,
@@ -20,14 +20,14 @@ export default function ContactForm() {
   const validate = () => {
     const errs = {};
     if (!formData.name.trim()) {
-      errs.name = '請輸入發訊者姓名或代表機構';
+      errs.name = '請輸入您的姓名或單位名稱';
     }
     const emailRegex = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     if (!formData.email.trim() || !emailRegex.test(formData.email.trim())) {
-      errs.email = '請填入合規的電子通訊信箱格式';
+      errs.email = '請輸入正確的電子郵件格式';
     }
     if (formData.message.trim().length < 10) {
-      errs.message = '訊息酬載不可為空，請輸入至少 10 字元';
+      errs.message = '訊息內容請至少輸入 10 個字元';
     }
     return errs;
   };
@@ -54,9 +54,8 @@ export default function ContactForm() {
 
     setIsSubmitting(true);
     setTimeout(() => {
-      // Generate randomized packet hash
       const randHex = Math.random().toString(16).substring(2, 6).toUpperCase();
-      setPacketHash(`#TX-${randHex}-NODE2088`);
+      setPacketHash(`#MSG-${randHex}-2026`);
       setIsSubmitting(false);
       setIsSuccess(true);
     }, 700);
@@ -66,7 +65,7 @@ export default function ContactForm() {
     setFormData({
       name: '',
       email: '',
-      subject: 'concept_art',
+      subject: 'digital_art',
       scale: 'tier_2',
       message: '',
       nda: true,
@@ -82,40 +81,34 @@ export default function ContactForm() {
         <div className="flex items-center gap-2">
           <Terminal className="w-4 h-4 text-primary-container" />
           <span className="text-xs text-primary font-bold tracking-wider">
-            NEURAL UPLINK TRANSMITTER
+            線上聯絡表單
           </span>
         </div>
         <div className="flex items-center gap-2">
           <span className="w-1.5 h-1.5 bg-primary-container rounded-full animate-ping" />
-          <span className="text-[10px] text-on-surface-variant">LIVE PROTOCOL: V4.8.1</span>
+          <span className="text-[10px] text-on-surface-variant">即時收件中</span>
         </div>
       </div>
 
       {/* The Form */}
       <form onSubmit={handleSubmit} className="flex flex-col gap-5" noValidate>
-        {/* Row 1: Name and Email */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-          {/* Operator Name */}
+          {/* Name */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs text-primary flex items-center gap-1.5 font-bold" htmlFor="contact-name">
-              <span>OPERATOR NAME // 姓名 *</span>
+              <span>姓名 / 單位名稱 *</span>
             </label>
-            <div className="relative">
-              <input
-                id="contact-name"
-                name="name"
-                type="text"
-                value={formData.name}
-                onChange={handleChange}
-                placeholder="e.g. Kenji Arasaka / Project Director"
-                className={`w-full bg-surface-container-lowest text-on-surface font-body text-sm px-4 py-2.5 rounded outline-none placeholder:text-outline-variant focus:bg-surface-container-high transition-all border ${
-                  errors.name ? 'border-error ring-1 ring-error' : 'border-outline-variant/30 focus:border-primary-container'
-                }`}
-              />
-              <span className="absolute right-3 top-2.5 text-[10px] text-outline-variant pointer-events-none">
-                &lt;ID&gt;
-              </span>
-            </div>
+            <input
+              id="contact-name"
+              name="name"
+              type="text"
+              value={formData.name}
+              onChange={handleChange}
+              placeholder="例如：王小明 / 設計工作室"
+              className={`w-full bg-surface-container-lowest text-on-surface font-body text-sm px-4 py-2.5 rounded outline-none placeholder:text-outline-variant focus:bg-surface-container-high transition-all border ${
+                errors.name ? 'border-error ring-1 ring-error' : 'border-outline-variant/30 focus:border-primary-container'
+              }`}
+            />
             {errors.name && (
               <span className="text-xs text-error flex items-center gap-1 mt-0.5">
                 <AlertCircle className="w-3 h-3" />
@@ -127,24 +120,19 @@ export default function ContactForm() {
           {/* Email */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs text-primary flex items-center gap-1.5 font-bold" htmlFor="contact-email">
-              <span>RELAY ADDRESS // 電子郵件 *</span>
+              <span>電子郵件 *</span>
             </label>
-            <div className="relative">
-              <input
-                id="contact-email"
-                name="email"
-                type="email"
-                value={formData.email}
-                onChange={handleChange}
-                placeholder="contact@corp-domain.net"
-                className={`w-full bg-surface-container-lowest text-on-surface font-body text-sm px-4 py-2.5 rounded outline-none placeholder:text-outline-variant focus:bg-surface-container-high transition-all border ${
-                  errors.email ? 'border-error ring-1 ring-error' : 'border-outline-variant/30 focus:border-primary-container'
-                }`}
-              />
-              <span className="absolute right-3 top-2.5 text-[10px] text-outline-variant pointer-events-none">
-                @DNS
-              </span>
-            </div>
+            <input
+              id="contact-email"
+              name="email"
+              type="email"
+              value={formData.email}
+              onChange={handleChange}
+              placeholder="name@example.com"
+              className={`w-full bg-surface-container-lowest text-on-surface font-body text-sm px-4 py-2.5 rounded outline-none placeholder:text-outline-variant focus:bg-surface-container-high transition-all border ${
+                errors.email ? 'border-error ring-1 ring-error' : 'border-outline-variant/30 focus:border-primary-container'
+              }`}
+            />
             {errors.email && (
               <span className="text-xs text-error flex items-center gap-1 mt-0.5">
                 <AlertCircle className="w-3 h-3" />
@@ -154,12 +142,11 @@ export default function ContactForm() {
           </div>
         </div>
 
-        {/* Row 2: Subject & Budget */}
         <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
           {/* Subject Dropdown */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs text-primary flex items-center gap-1.5 font-bold" htmlFor="contact-subject">
-              <span>TRANSMISSION INTENT // 聯絡主旨 *</span>
+              <span>聯絡主旨 *</span>
             </label>
             <div className="relative">
               <select
@@ -169,12 +156,12 @@ export default function ContactForm() {
                 onChange={handleChange}
                 className="w-full bg-surface-container-lowest text-on-surface font-body text-sm px-4 py-2.5 rounded outline-none focus:bg-surface-container-high transition-all appearance-none cursor-pointer border border-outline-variant/30 focus:border-primary-container"
               >
-                <option value="commercial">商業合作提案 (Commercial Collaboration)</option>
-                <option value="concept_art">角色概念設計委託 (Character Concept Art)</option>
-                <option value="environment_art">環境與關鍵格插畫 (Keyframe & Environment)</option>
-                <option value="license">既有插畫商業授權 (Artwork IP Licensing)</option>
-                <option value="talk">演講講座 / 媒體採訪 (Speaking / Workshop)</option>
-                <option value="other">其他特遣事項 (Other Transmission)</option>
+                <option value="digital_art">數位向量插畫委託</option>
+                <option value="graphic_design">平面海報 / 標誌識別設計</option>
+                <option value="painting">手繪彩繪與展覽合作</option>
+                <option value="sketch">素描教學與造型交流</option>
+                <option value="license">作品授權洽詢</option>
+                <option value="other">其他合作事項</option>
               </select>
               <ChevronDown className="w-4 h-4 text-outline absolute right-3 top-3 pointer-events-none" />
             </div>
@@ -183,7 +170,7 @@ export default function ContactForm() {
           {/* Budget Bracket */}
           <div className="flex flex-col gap-1.5">
             <label className="text-xs text-primary flex items-center gap-1.5 font-bold" htmlFor="contact-scale">
-              <span>BUDGET BRACKET // 預算規模 (USD)</span>
+              <span>預計預算範圍（新台幣）</span>
             </label>
             <div className="relative">
               <select
@@ -193,11 +180,11 @@ export default function ContactForm() {
                 onChange={handleChange}
                 className="w-full bg-surface-container-lowest text-on-surface font-body text-sm px-4 py-2.5 rounded outline-none focus:bg-surface-container-high transition-all appearance-none cursor-pointer border border-outline-variant/30 focus:border-primary-container"
               >
-                <option value="tier_1">&lt; $1,000 USD (Single Illustration / Sketch)</option>
-                <option value="tier_2">$1,000 - $3,000 USD (Detailed Keyframe / IP Promo)</option>
-                <option value="tier_3">$3,000 - $8,000 USD (Full Concept Pack / Character Set)</option>
-                <option value="tier_4">&gt; $8,000 USD (Enterprise Project / Visual Lead)</option>
-                <option value="tbd">待評估協議 (To Be Discussed)</option>
+                <option value="tier_1">NT$ 5,000 以下（單張插畫／小品）</option>
+                <option value="tier_2">NT$ 5,000 – 15,000（海報／標誌設計）</option>
+                <option value="tier_3">NT$ 15,000 – 40,000（系列視覺規劃）</option>
+                <option value="tier_4">NT$ 40,000 以上（專案合作）</option>
+                <option value="tbd">尚待討論評估</option>
               </select>
               <ChevronDown className="w-4 h-4 text-outline absolute right-3 top-3 pointer-events-none" />
             </div>
@@ -208,10 +195,10 @@ export default function ContactForm() {
         <div className="flex flex-col gap-1.5">
           <div className="flex items-center justify-between">
             <label className="text-xs text-primary flex items-center gap-1.5 font-bold" htmlFor="contact-message">
-              <span>PAYLOAD MESSAGE // 訊息內容與專案詳情 *</span>
+              <span>訊息內容與需求說明 *</span>
             </label>
             <span className={`text-[10px] ${formData.message.length > 1000 ? 'text-secondary font-bold' : 'text-outline'}`}>
-              {formData.message.length} / 1200 CHARS
+              {formData.message.length} / 1200 字
             </span>
           </div>
           <textarea
@@ -221,7 +208,7 @@ export default function ContactForm() {
             maxLength={1200}
             value={formData.message}
             onChange={handleChange}
-            placeholder="> 請描述您的專案背景、預計交付時程（Deadline）、風格參考或需要的美術數量清單..."
+            placeholder="請描述您的合作內容、預計交期、風格參考或需要的作品尺寸..."
             className={`w-full bg-surface-container-lowest text-on-surface font-body text-sm px-4 py-3 rounded outline-none placeholder:text-outline-variant focus:bg-surface-container-high transition-all resize-y border ${
               errors.message ? 'border-error ring-1 ring-error' : 'border-outline-variant/30 focus:border-primary-container'
             }`}
@@ -250,7 +237,7 @@ export default function ContactForm() {
             </div>
           </label>
           <label htmlFor="nda-agreement" className="font-body text-xs text-on-surface-variant cursor-pointer select-none">
-            本發送通道默認啟動保密協議 (NDA Protected Link)。保證提案資料不外流。
+            所有提案內容皆會妥善保密，僅用於合作評估與聯繫回覆。
           </label>
         </div>
 
@@ -258,7 +245,7 @@ export default function ContactForm() {
         <div className="mt-3 flex flex-col sm:flex-row items-center justify-between gap-4 pt-2 border-t border-surface-container-high">
           <div className="flex items-center gap-2 text-xs text-outline">
             <span className="w-2 h-2 rounded-full bg-secondary" />
-            <span>STATUS: {isSubmitting ? 'UPLOADING PACKET...' : 'BUFFER IDLE'}</span>
+            <span>狀態：{isSubmitting ? '傳送中...' : '待機就緒'}</span>
           </div>
 
           <button
@@ -267,12 +254,11 @@ export default function ContactForm() {
             className="hud-bracket w-full sm:w-auto px-8 py-3 bg-primary-container hover:bg-primary-fixed text-on-primary text-xs font-bold rounded shadow-[0_0_16px_rgba(0,245,255,0.4)] hover:shadow-[0_0_24px_rgba(0,245,255,0.7)] flex items-center justify-center gap-2 transition-all transform active:scale-95 cursor-pointer disabled:opacity-50"
           >
             <Send className="w-4 h-4" />
-            <span>{isSubmitting ? 'TRANSMITTING...' : 'TRANSMIT MESSAGE // 送出訊號 ⚡'}</span>
+            <span>{isSubmitting ? '傳送中...' : '送出訊息'}</span>
           </button>
         </div>
       </form>
 
-      {/* Success Modal Overlay */}
       <SuccessModal
         isOpen={isSuccess}
         packetHash={packetHash}

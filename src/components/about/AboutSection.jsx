@@ -16,13 +16,13 @@ export default function AboutSection() {
 
       {/* Main Asymmetric Split Grid Layout */}
       <div className="grid grid-cols-1 xl:grid-cols-12 gap-8 items-start pt-8">
-        {/* Left Column: ID Card & Career Timeline (xl:col-span-5) */}
+        {/* Left Column: ID Card & Career Timeline */}
         <div className="xl:col-span-5 flex flex-col gap-8">
           <ArtistIdCard />
           <CareerTimeline />
         </div>
 
-        {/* Right Column: Skills, Gauges & Software Metrics (xl:col-span-7) */}
+        {/* Right Column: Skills, Gauges & Software Metrics */}
         <div className="xl:col-span-7 flex flex-col gap-8">
           {/* Core Disciplines Telemetry Panel */}
           <div className="bg-surface-container-low/90 backdrop-blur-xl rounded-xl p-4 sm:p-6 shadow-xl flex flex-col gap-6 relative overflow-hidden border border-outline-variant/30">
@@ -30,28 +30,28 @@ export default function AboutSection() {
               <div>
                 <div className="flex items-center gap-2 text-primary-container text-xs">
                   <Sliders className="w-4 h-4" />
-                  <span className="uppercase tracking-widest font-bold">TACTICAL ATTRIBUTES</span>
+                  <span className="tracking-widest font-bold">專業能力分布</span>
                 </div>
                 <h3 className="font-headline text-xl text-primary font-bold mt-1">
-                  Artistic & Visual Specialization
+                  藝術與視覺設計專長
                 </h3>
               </div>
               <span className="text-[11px] px-3 py-1 bg-surface-container rounded text-outline self-start sm:self-auto border border-outline-variant/20">
-                REFRESH_RATE: 120Hz
+                手繪與數位雙軌
               </span>
             </div>
 
             {/* Segmented Skill Level Meters */}
             <SkillGauge />
 
-            {/* Inline Technical SVG Radar / Donut Visualization */}
+            {/* Inline Technical SVG Donut Visualization */}
             <DonutGauge />
           </div>
 
-          {/* Software Proficiency & Hardware Engines */}
+          {/* Software Proficiency */}
           <SoftwareMatrix />
 
-          {/* Action Bar: Download PDF Dossier & Quick Contact */}
+          {/* Action Bar: Download Dossier & Quick Contact */}
           <DossierDownloadBar />
         </div>
       </div>
