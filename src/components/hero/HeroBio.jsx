@@ -17,19 +17,19 @@ export default function HeroBio({ onOpenCommandPalette }) {
       <div className="flex flex-wrap items-center gap-2">
         <div className="px-3 py-1 bg-surface-container-high text-primary font-mono text-xs rounded flex items-center gap-2 border border-primary-container/20">
           <span className="w-1.5 h-1.5 rounded-full bg-primary-container animate-pulse" />
-          <span className="font-bold">跨媒材藝術作品集</span>
+          <span className="font-bold">鄭丞竣・創意視覺作品集</span>
         </div>
         <div className="px-3 py-1 bg-secondary-container/40 text-secondary-fixed font-mono text-xs rounded border border-secondary/30">
-          手繪・素描・數位・平面
+          國立虎尾科技大學多媒體設計系
         </div>
       </div>
 
       {/* Main Display Title */}
       <div className="relative group cursor-default">
         <h1 className="font-headline text-4xl sm:text-5xl lg:text-6xl text-primary font-bold tracking-tight leading-tight select-none drop-shadow-[0_0_25px_rgba(0,245,255,0.35)]">
-          歡迎來到我的 <br className="hidden sm:inline" />
+          歡迎來到 <br className="hidden sm:inline" />
           <span className="text-transparent bg-clip-text bg-gradient-to-r from-primary-container via-secondary to-tertiary-fixed">
-            創意視覺世界。
+            鄭丞竣的創意視覺世界。
           </span>
         </h1>
         <div className="font-headline text-lg sm:text-2xl text-secondary-fixed-dim font-bold tracking-wider mt-3 flex items-center gap-2">

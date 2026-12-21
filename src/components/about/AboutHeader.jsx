@@ -16,7 +16,7 @@ export default function AboutHeader() {
           </h2>
         </div>
         <p className="font-headline text-lg sm:text-xl text-on-surface-variant font-medium mt-1">
-          創作歷程、跨媒材專長與常用工具
+          鄭丞竣｜國立虎尾科技大學多媒體設計系
         </p>
       </div>
 

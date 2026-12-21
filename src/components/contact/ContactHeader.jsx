@@ -9,7 +9,7 @@ export default function ContactHeader() {
           <span className="inline-block w-2 h-2 bg-primary-container shadow-[0_0_6px_#00f5ff]" />
           <span className="text-primary font-bold">通訊頻道 // 加密連線就緒</span>
           <span className="text-surface-variant">//</span>
-          <span className="text-on-surface-variant">台灣・台北</span>
+          <span className="text-on-surface-variant">台灣・雲林虎尾</span>
         </div>
         <div className="hidden sm:flex items-center gap-4">
           <span>狀態：接受委託與合作</span>

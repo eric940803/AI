@@ -17,10 +17,10 @@ export default function Footer() {
         <div className="flex flex-col lg:flex-row items-center justify-between gap-6">
           <div className="flex flex-col text-center lg:text-left">
             <span className="font-headline text-lg sm:text-xl text-on-surface font-bold tracking-tight">
-              創意視覺作品集 // 跨媒材藝術典藏
+              鄭丞竣 // 創意視覺作品集
             </span>
             <span className="font-mono text-xs text-on-surface-variant mt-1 tracking-wider">
-              手繪彩繪 • 鉛筆素描 • 向量數位插畫 • 平面與海報設計
+              國立虎尾科技大學多媒體設計系 • 手繪彩繪 • 素描 • 數位插畫 • 平面設計
             </span>
           </div>
 
@@ -78,7 +78,7 @@ export default function Footer() {
             <span className="text-primary-fixed-dim">收錄作品：09 件 / 4 大分類</span>
           </div>
           <div>
-            <span>© 2026 創意視覺作品集．版權所有。</span>
+            <span>© 2026 鄭丞竣・創意視覺作品集．版權所有。</span>
           </div>
         </div>
       </div>

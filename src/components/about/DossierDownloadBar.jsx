@@ -8,9 +8,12 @@ export default function DossierDownloadBar() {
     e.preventDefault();
     setDownloaded(true);
     const blob = new Blob([
-      "數位與手繪藝術作品集 // 個人創作簡介 (2026)\n" +
+      "鄭丞竣｜創意視覺作品集簡介 (2026)\n" +
       "================================================\n" +
+      "姓名：鄭丞竣\n" +
+      "學歷：國立虎尾科技大學多媒體設計系\n" +
       "領域：手繪彩繪、鉛筆素描、向量數位插畫、平面與海報設計\n" +
+      "自我介紹：平時熱愛嘗試不同媒材與風格的視覺創作，從基礎鉛筆素描、高彩度壓克力與粉彩彩繪，到向量漸層網格與實驗字體海報設計，持續累積兼具美感與故事性的多媒體作品。\n" +
       "收錄作品（共 9 件 / 4 大分類）：\n" +
       "  [平面設計] NATIONAL 實驗字體海報、球體視覺識別標誌\n" +
       "  [數位插畫] 雙鶴律動（漸變線條）、雙枝梅花、紅蘋果\n" +
@@ -22,7 +25,7 @@ export default function DossierDownloadBar() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = '藝術作品集簡介_2026.txt';
+    a.download = '鄭丞竣_作品集簡介_2026.txt';
     a.click();
     URL.revokeObjectURL(url);
 

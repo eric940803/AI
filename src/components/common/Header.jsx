@@ -50,16 +50,16 @@ export default function Header({ activeSection, onOpenCommandPalette }) {
           className="flex items-center gap-3 group focus:outline-none"
         >
           <img
-            alt="個人作品集標誌"
+            alt="鄭丞竣作品集標誌"
             className="h-9 w-9 rounded object-cover bg-black border border-primary-container/20 transition-transform group-hover:scale-105"
             src={PROFILE.logo}
           />
           <div className="flex flex-col">
             <span className="font-headline text-lg sm:text-xl text-primary tracking-tight font-bold group-hover:text-primary-container transition-colors">
-              創意視覺 <span className="text-secondary">//</span> 作品集
+              鄭丞竣 <span className="text-secondary">//</span> 創意視覺作品集
             </span>
             <span className="font-mono text-[10px] text-on-surface-variant tracking-widest">
-              手繪彩繪・數位插畫・平面設計
+              國立虎尾科技大學多媒體設計系
             </span>
           </div>
         </a>
@@ -109,17 +109,17 @@ export default function Header({ activeSection, onOpenCommandPalette }) {
         <div className="flex items-center gap-4">
           <div className="hidden sm:flex flex-col items-end font-mono">
             <span className="text-[10px] text-primary-fixed-dim tracking-wider">收錄總數 // 09 件</span>
-            <span className="text-xs text-on-surface tracking-wider font-bold">台灣・台北</span>
+            <span className="text-xs text-on-surface tracking-wider font-bold">{PROFILE.location}</span>
           </div>
 
           <a 
             href="#about"
             onClick={(e) => handleNavClick(e, 'about')}
             className="p-0.5 rounded-full bg-surface-container-high transition-transform hover:scale-105 focus:outline-none"
-            title="查看創作者檔案"
+            title="查看鄭丞竣的個人檔案"
           >
             <img
-              alt="創作者頭像"
+              alt="鄭丞竣頭像"
               className="w-9 h-9 rounded-full object-cover ring-2 ring-primary-container ring-offset-2 ring-offset-surface-container-lowest"
               src={PROFILE.avatar}
             />

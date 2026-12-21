@@ -1,5 +1,5 @@
 import React from 'react';
-import { MapPin, Zap, Terminal } from 'lucide-react';
+import { MapPin, Zap, Terminal, User } from 'lucide-react';
 import { PROFILE } from '../../data/profile';
 
 export default function ArtistIdCard() {
@@ -48,12 +48,12 @@ export default function ArtistIdCard() {
         </div>
 
         {/* Spec Grid Badges */}
-        <div className="grid grid-cols-2 gap-3 pt-2 mt-1">
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3 pt-2 mt-1">
           <div className="bg-surface-container p-3 rounded-lg flex flex-col border border-outline-variant/20">
-            <span className="text-[10px] text-outline">所在地</span>
+            <span className="text-[10px] text-outline">學歷與系所</span>
             <span className="font-body text-xs sm:text-sm text-on-surface font-semibold flex items-center gap-1.5 mt-0.5">
               <MapPin className="w-3.5 h-3.5 text-primary-container shrink-0" />
-              <span>{PROFILE.location}</span>
+              <span>{PROFILE.education}</span>
             </span>
           </div>
 
@@ -64,6 +64,19 @@ export default function ArtistIdCard() {
               <span>{PROFILE.experience}</span>
             </span>
           </div>
+        </div>
+
+        {/* Self Introduction Block */}
+        <div className="bg-surface-container-high/60 backdrop-blur-sm rounded-lg p-4 mt-2 border border-primary-container/25 relative">
+          <div className="flex items-center gap-2 mb-2">
+            <User className="w-4 h-4 text-secondary-fixed-dim" />
+            <span className="text-xs text-secondary-fixed-dim tracking-wider font-bold">
+              自我介紹
+            </span>
+          </div>
+          <p className="font-body text-sm text-on-surface leading-relaxed">
+            {PROFILE.introZh}
+          </p>
         </div>
 
         {/* Philosophy Statement Block */}
